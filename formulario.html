@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaludCerca | Solicitar cita</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>SaludCerca</h1>
+        <p>Tu salud, más cerca de ti.</p>
+    </header>
+
+    <nav aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#especialidades">Especialidades</a>
+        <a href="index.html#nosotros">Nosotros</a>
+        <a href="formulario.html">Solicitar cita</a>
+    </nav>
+
+    <main>
+        <section id="solicitud">
+            <h2>Solicitud de cita médica</h2>
+            <p>
+                Completa el siguiente formulario con tus
+                datos para solicitar una cita en SaludCerca.
+            </p>
+
+            <form id="formulario-citas">
+
+                <div class="campo">
+                    <label for="nombre">Nombre completo:</label>
+                    <input type="text" id="nombre"
+                           name="nombre"
+                           placeholder="Escribe tu nombre completo"
+                           required>
+                </div>
+
+                <div class="campo">
+                    <label for="correo">Correo electrónico:</label>
+                    <input type="email" id="correo"
+                           name="correo"
+                           placeholder="ejemplo@correo.com"
+                           required>
+                </div>
+
+                <div class="campo">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono"
+                           name="telefono"
+                           placeholder="809-000-0000"
+                           required>
+                </div>
+
+                <div class="campo">
+                    <label for="especialidad">
+                        Especialidad médica:
+                    </label>
+                    <select id="especialidad"
+                            name="especialidad" required>
+                        <option value="">
+                            Selecciona una especialidad
+                        </option>
+                        <option value="general">
+                            Medicina general
+                        </option>
+                        <option value="pediatria">
+                            Pediatría
+                        </option>
+                        <option value="cardiologia">
+                            Cardiología
+                        </option>
+                        <option value="ginecologia">
+                            Ginecología
+                        </option>
+                        <option value="dermatologia">
+                            Dermatología
+                        </option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="fecha">
+                        Fecha preferida:
+                    </label>
+                    <input type="date" id="fecha"
+                           name="fecha" required>
+                </div>
+
+                <div class="campo">
+                    <label for="motivo">
+                        Motivo de la consulta:
+                    </label>
+                    <textarea id="motivo" name="motivo"
+                              rows="5"
+                              placeholder="Describe brevemente el motivo de tu consulta"></textarea>
+                </div>
+
+                <button type="button" class="boton">
+                    Solicitar cita
+                </button>
+
+            </form>
+
+            <p class="nota">
+                Este formulario es una demostración académica.
+                No envía ni almacena información.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SaludCerca - Grupo 13</p>
+        <p>Desarrollo de Aplicaciones Web - UAPA</p>
+    </footer>
+
+</body>
+</html>
