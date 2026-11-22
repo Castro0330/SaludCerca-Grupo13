@@ -54,6 +54,13 @@ nav a:hover,
 nav a:focus-visible {
     background-color: #0f4c81;
 }
+/* Mejora de accesibilidad realizada por Javier Francisco */
+nav a:focus-visible,
+#inicio a:focus-visible,
+.boton:focus-visible {
+    outline: 3px solid #facc15;
+    outline-offset: 3px;
+}
 
 /* Contenido principal */
 main {
