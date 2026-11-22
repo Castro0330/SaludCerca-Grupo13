@@ -1,0 +1,243 @@
+
+/* SaludCerca - Grupo 13
+   Actividad Práctica 1 - ISW-306 */
+
+/* Estilos generales */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f1f5f9;
+    color: #243447;
+    line-height: 1.6;
+}
+
+/* Encabezado */
+header {
+    background-color: #0f4c81;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+header p {
+    margin: 5px 0 0;
+}
+
+/* Menú de navegación */
+nav {
+    background-color: #0284c7;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    background-color: #0f4c81;
+}
+
+/* Contenido principal */
+main {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section {
+    background-color: white;
+    margin-bottom: 25px;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    color: #0f4c81;
+    margin-top: 0;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+/* Sección de bienvenida */
+#inicio {
+    text-align: center;
+    padding: 45px 30px;
+}
+
+#inicio h2 {
+    font-size: 30px;
+}
+
+#inicio a {
+    display: inline-block;
+    background-color: #0284c7;
+    color: white;
+    padding: 12px 25px;
+    margin-top: 10px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+#inicio a:hover {
+    background-color: #0f4c81;
+}
+
+/* Especialidades médicas */
+#especialidades ul {
+    padding-left: 25px;
+}
+
+#especialidades li {
+    padding: 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Imágenes */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+/* Formulario de citas */
+#solicitud {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+#formulario-citas {
+    margin-top: 25px;
+}
+
+.campo {
+    margin-bottom: 20px;
+}
+
+.campo label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+    color: #0f4c81;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+    background-color: white;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    outline: 2px solid #0284c7;
+    outline-offset: 1px;
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+/* Botón del formulario */
+.boton {
+    background-color: #0284c7;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background-color: #0f4c81;
+}
+
+/* Nota informativa */
+.nota {
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #e0f2fe;
+    border-left: 4px solid #0284c7;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Pie de página */
+footer {
+    background-color: #0f4c81;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 28px;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    nav a {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+
+    main {
+        margin: 15px auto;
+        padding: 0 12px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    #inicio {
+        padding: 30px 20px;
+    }
+
+    #inicio h2 {
+        font-size: 24px;
+    }
+
+    .boton {
+        width: 100%;
+    }
+}
