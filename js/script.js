@@ -26,3 +26,10 @@ function mostrarMensaje(elemento, mensaje, tipo = "info") {
 
     elemento.dataset.tipo = tipo;
 }
+const formularioCitas = document.querySelector("#formulario-citas");
+
+if (formularioCitas) {
+    formularioCitas.addEventListener("submit", (evento) => {
+        evento.preventDefault();
+    });
+}
