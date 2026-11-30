@@ -33,3 +33,43 @@ if (formularioCitas) {
         evento.preventDefault();
     });
 }
+// Buscador de especialidades - Gregorio Ruiz
+const buscadorEspecialidad = document.querySelector("#buscar-especialidad");
+const mensajeBusqueda = document.querySelector("#mensaje-busqueda");
+const listaEspecialidades = document.querySelector("#especialidades ul");
+
+if (buscadorEspecialidad && mensajeBusqueda && listaEspecialidades) {
+    const especialidades = listaEspecialidades.querySelectorAll("li");
+
+    buscadorEspecialidad.addEventListener("input", () => {
+        const busqueda = normalizarTexto(buscadorEspecialidad.value);
+        let resultados = 0;
+
+        especialidades.forEach((especialidad) => {
+            const nombre = normalizarTexto(especialidad.textContent);
+            const coincide = nombre.includes(busqueda);
+
+            especialidad.hidden = !coincide;
+
+            if (coincide) {
+                resultados++;
+            }
+        });
+
+        if (busqueda === "") {
+            mostrarMensaje(mensajeBusqueda, "");
+        } else if (resultados === 0) {
+            mostrarMensaje(
+                mensajeBusqueda,
+                "No se encontraron especialidades.",
+                "error"
+            );
+        } else {
+            mostrarMensaje(
+                mensajeBusqueda,
+                `Se encontraron ${resultados} especialidad(es).`
+            );
+        }
+    });
+}
+
