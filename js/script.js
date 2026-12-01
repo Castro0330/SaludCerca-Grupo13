@@ -29,31 +29,47 @@ function mostrarMensaje(elemento, mensaje, tipo = "info") {
 const formularioCitas = document.querySelector("#formulario-citas");
 
 if (formularioCitas) {
+    const confirmacion = formularioCitas.querySelector("#confirmacion-cita");
+    const camposObligatorios = formularioCitas.querySelectorAll("[required]");
+
     formularioCitas.addEventListener("submit", (evento) => {
         evento.preventDefault();
-                const camposObligatorios = formularioCitas.querySelectorAll("[required]");
-        let primerCampoVacio = null;
+        mostrarMensaje(confirmacion, "");
+        let primerCampoInvalido = null;
 
         for (const campo of camposObligatorios) {
-            const aviso = document.getElementById(`error-${campo.id}`);
+            const aviso = document.getElementById("error-" + campo.id);
             const estaVacio = campo.validity.valueMissing || !campoTieneValor(campo.value);
+            let error = "";
 
             if (estaVacio) {
-                mostrarMensaje(aviso, "Completa este campo.", "error");
-                campo.setAttribute("aria-invalid", "true");
+                error = "Completa este campo.";
+            } else if (campo.id === "correo" && campo.validity.typeMismatch) {
+                error = "Escribe un correo válido, como ana@example.com.";
+            }
 
-                if (primerCampoVacio === null) {
-                    primerCampoVacio = campo;
-                }
+            mostrarMensaje(aviso, error, "error");
+            if (error) {
+                campo.setAttribute("aria-invalid", "true");
+                primerCampoInvalido ??= campo;
             } else {
-                mostrarMensaje(aviso, "");
                 campo.removeAttribute("aria-invalid");
             }
         }
 
-        if (primerCampoVacio) {
-            primerCampoVacio.focus();
+        if (primerCampoInvalido) {
+            primerCampoInvalido.focus();
             return;
         }
+
+        mostrarMensaje(
+            confirmacion,
+            "Simulación completada. No se envió ninguna solicitud de cita.",
+            "exito"
+        );
+    });
+
+    formularioCitas.addEventListener("input", () => {
+        mostrarMensaje(confirmacion, "");
     });
 }
