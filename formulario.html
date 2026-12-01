@@ -30,14 +30,16 @@
                 datos para solicitar una cita en SaludCerca.
             </p>
 
-            <form id="formulario-citas">
+            <form id="formulario-citas" novalidate>
 
                 <div class="campo">
                     <label for="nombre">Nombre completo:</label>
                     <input type="text" id="nombre"
                            name="nombre"
                            placeholder="Escribe tu nombre completo"
+                           aria-describedby="error-nombre"
                            required>
+                    <p id="error-nombre" aria-live="polite"></p>
                 </div>
 
                 <div class="campo">
@@ -45,7 +47,9 @@
                     <input type="email" id="correo"
                            name="correo"
                            placeholder="ejemplo@correo.com"
+                           aria-describedby="error-correo"
                            required>
+                    <p id="error-correo" aria-live="polite"></p>
                 </div>
 
                 <div class="campo">
@@ -53,56 +57,40 @@
                     <input type="tel" id="telefono"
                            name="telefono"
                            placeholder="809-000-0000"
+                           aria-describedby="error-telefono"
                            required>
+                    <p id="error-telefono" aria-live="polite"></p>
                 </div>
 
                 <div class="campo">
-                    <label for="especialidad">
-                        Especialidad médica:
-                    </label>
-                    <select id="especialidad"
-                            name="especialidad" required>
-                        <option value="">
-                            Selecciona una especialidad
-                        </option>
-                        <option value="general">
-                            Medicina general
-                        </option>
-                        <option value="pediatria">
-                            Pediatría
-                        </option>
-                        <option value="cardiologia">
-                            Cardiología
-                        </option>
-                        <option value="ginecologia">
-                            Ginecología
-                        </option>
-                        <option value="dermatologia">
-                            Dermatología
-                        </option>
+                    <label for="especialidad">Especialidad médica:</label>
+                    <select id="especialidad" name="especialidad"
+                            aria-describedby="error-especialidad" required>
+                        <option value="">Selecciona una especialidad</option>
+                        <option value="general">Medicina general</option>
+                        <option value="pediatria">Pediatría</option>
+                        <option value="cardiologia">Cardiología</option>
+                        <option value="ginecologia">Ginecología</option>
+                        <option value="dermatologia">Dermatología</option>
                     </select>
+                    <p id="error-especialidad" aria-live="polite"></p>
                 </div>
 
                 <div class="campo">
-                    <label for="fecha">
-                        Fecha preferida:
-                    </label>
-                    <input type="date" id="fecha"
-                           name="fecha" required>
+                    <label for="fecha">Fecha preferida:</label>
+                    <input type="date" id="fecha" name="fecha"
+                           aria-describedby="error-fecha" required>
+                    <p id="error-fecha" aria-live="polite"></p>
                 </div>
 
                 <div class="campo">
-                    <label for="motivo">
-                        Motivo de la consulta:
-                    </label>
+                    <label for="motivo">Motivo de la consulta:</label>
                     <textarea id="motivo" name="motivo"
                               rows="5"
                               placeholder="Describe brevemente el motivo de tu consulta"></textarea>
                 </div>
 
-                <button type="submit" class="boton">
-    Solicitar cita
-</button>
+                <button type="submit" class="boton">Solicitar cita</button>
 
             </form>
 
