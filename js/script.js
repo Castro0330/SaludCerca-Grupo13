@@ -35,28 +35,25 @@ if (formularioCitas) {
     formularioCitas.addEventListener("submit", (evento) => {
         evento.preventDefault();
         mostrarMensaje(confirmacion, "");
-
         let primerCampoInvalido = null;
 
         for (const campo of camposObligatorios) {
+            const aviso = document.getElementById("error-" + campo.id);
+            const estaVacio = campo.validity.valueMissing || !campoTieneValor(campo.value);
             let error = "";
 
-            if (!campoTieneValor(campo.value)) {
-                error = "Este campo es obligatorio.";
+            if (estaVacio) {
+                error = "Completa este campo.";
             } else if (campo.id === "correo" && campo.validity.typeMismatch) {
                 error = "Escribe un correo válido, como ana@example.com.";
             }
 
-            const mensaje = document.getElementById(`error-${campo.id}`);
-            mostrarMensaje(mensaje, error, "error");
-
-            if (!error) {
-                campo.setAttribute("aria-invalid", "false");
-            } else {
+            mostrarMensaje(aviso, error, "error");
+            if (error) {
                 campo.setAttribute("aria-invalid", "true");
-                if (!primerCampoInvalido) {
-                    primerCampoInvalido = campo;
-                }
+                primerCampoInvalido ??= campo;
+            } else {
+                campo.removeAttribute("aria-invalid");
             }
         }
 
