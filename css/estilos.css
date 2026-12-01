@@ -248,3 +248,34 @@ footer p {
         width: 100%;
     }
 }
+/* Buscador de especialidades - Gregorio Ruiz */
+#especialidades .buscador-especialidades {
+    max-width: 28rem;
+    margin: 1rem 0;
+}
+
+#especialidades .buscador-especialidades label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+#buscar-especialidad {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #64748b;
+    border-radius: 0.375rem;
+    font: inherit;
+}
+
+#buscar-especialidad:focus-visible {
+    outline: 2px solid #0f4c81;
+    outline-offset: 2px;
+}
+
+#mensaje-busqueda {
+    margin: 0.5rem 0 0;
+    color: #334155;
+}
+
