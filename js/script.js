@@ -105,10 +105,10 @@ if (buscadorEspecialidad && mensajeBusqueda && listaEspecialidades) {
                 "error"
             );
         } else {
-            mostrarMensaje(
-                mensajeBusqueda,
-                `Se encontraron ${resultados} especialidad(es).`
-            );
+            const textoResultados = resultados === 1
+        ? "Se encontró 1 especialidad."
+        : `Se encontraron ${resultados} especialidades.`;
+    mostrarMensaje(mensajeBusqueda, textoResultados);
         }
     });
 }
