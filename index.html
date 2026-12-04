@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SaludCerca | Inicio</title>
     <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
 
@@ -33,9 +34,17 @@
             <a href="formulario.html">Solicitar una cita</a>
         </section>
 
+        
         <section id="especialidades">
             <h2>Nuestras especialidades médicas</h2>
             <p>Conoce algunos de nuestros servicios:</p>
+
+            <div class="buscador-especialidades">
+                <label for="buscar-especialidad">Buscar especialidad</label>
+                <input type="search" id="buscar-especialidad"
+                       placeholder="Ejemplo: Cardiología">
+                <p id="mensaje-busqueda" role="status"></p>
+            </div>
 
             <ul>
                 <li>Medicina general</li>
@@ -45,6 +54,7 @@
                 <li>Dermatología</li>
             </ul>
         </section>
+
 
         <section id="nosotros">
             <h2>Sobre SaludCerca</h2>
